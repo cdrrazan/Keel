@@ -422,6 +422,7 @@
     <a href="#applied"><span class="n">07</span> Applied-AI addendum</a>
     <a href="#adoption"><span class="n">08</span> Adoption &amp; interop</a>
     <a href="#autonomy"><span class="n">09</span> Autonomy with brakes</a>
+    <a href="#failures"><span class="n">A</span> The failure field guide</a>
   </nav>
 </header>
 
@@ -669,6 +670,41 @@
   </ol>
   <h3>Who ratifies when the agent commits?</h3>
   <p>Ratification moves to the next human act: the <strong>push</strong> at rung 2, the <strong>merge</strong> at rung 3 — one more reason the agent never merges. Until then, agent-drafted ledger entries stay <code>proposed</code>. <strong>Climb on evidence, one rung at a time; step down on the first surprise.</strong> Stepping down isn't a failure — it's the system working.</p>
+</section>
+
+<section class="entry" id="failures">
+  <span class="folio">A</span>
+  <div class="eyebrow">Appendix</div>
+  <h2>The agent failure field guide</h2>
+  <p class="lede">Twenty ways AI coding agents quietly rot a codebase — and the counter for each. They're structural, not model bugs: predictable, so nameable, so counterable. "That's a Re-run" ends a twenty-minute discussion.</p>
+  <div class="ledger-card">
+    <div class="scroll-x">
+    <table>
+      <tr><th>#</th><th class="wrap">Name</th><th class="wrap">You'll see</th><th class="wrap">Counter</th></tr>
+      <tr><td>1</td><td class="wrap"><strong>The Re-run</strong></td><td class="wrap">A killed idea, proposed again with a twist</td><td class="wrap"><code>falsified.md</code> + auditor step 0</td></tr>
+      <tr><td>2</td><td class="wrap"><strong>The Drive-by Refactor</strong></td><td class="wrap">Asked to fix one thing, it changed four</td><td class="wrap">Coder scope · stay-in-scope rule</td></tr>
+      <tr><td>3</td><td class="wrap"><strong>The Phantom Green</strong></td><td class="wrap">"Tests pass", with no run behind it</td><td class="wrap">Evidence rule · audit log</td></tr>
+      <tr><td>4</td><td class="wrap"><strong>The Fix-by-Deletion</strong></td><td class="wrap">The failing test is now skipped</td><td class="wrap">Never weaken a check</td></tr>
+      <tr><td>5</td><td class="wrap"><strong>The Echo Review</strong></td><td class="wrap">The model approves its own work</td><td class="wrap">Blind reviewer, fresh context</td></tr>
+      <tr><td>6</td><td class="wrap"><strong>The Quota Nitpick</strong></td><td class="wrap">A reviewer inventing problems</td><td class="wrap">Correctness-only scope</td></tr>
+      <tr><td>7</td><td class="wrap"><strong>The Silent Guess</strong></td><td class="wrap">Ambiguity resolved without a word</td><td class="wrap">Ambiguity gate</td></tr>
+      <tr><td>8</td><td class="wrap"><strong>The Eager Fix</strong></td><td class="wrap">You asked <em>why</em>; it rewrote the function</td><td class="wrap">Edit gate</td></tr>
+      <tr><td>9</td><td class="wrap"><strong>The Orphaned Why</strong></td><td class="wrap">A rejected rationale still in the docs</td><td class="wrap">Proposed vs. ratified</td></tr>
+      <tr><td>10</td><td class="wrap"><strong>The Drifted Copy</strong></td><td class="wrap">The same rule, three versions</td><td class="wrap">One home per rule</td></tr>
+      <tr><td>11</td><td class="wrap"><strong>The Shadowed File</strong></td><td class="wrap"><code>AGENTS.md</code> silently ignored</td><td class="wrap"><code>CLAUDE.md</code> imports it · <code>keel_check</code></td></tr>
+      <tr><td>12</td><td class="wrap"><strong>The Tail-Off</strong></td><td class="wrap">Rules at the bottom never followed</td><td class="wrap">The 200-line budget</td></tr>
+      <tr><td>13</td><td class="wrap"><strong>The Infinite Fix Loop</strong></td><td class="wrap">Fix → fail → fix, forever</td><td class="wrap">Hard caps</td></tr>
+      <tr><td>14</td><td class="wrap"><strong>The Helpful Push</strong></td><td class="wrap">A push, merge, or force-push nobody asked for</td><td class="wrap">Never-list in hooks</td></tr>
+      <tr><td>15</td><td class="wrap"><strong>The Rubber Stamp</strong></td><td class="wrap">Approvals given without reading</td><td class="wrap">One checkpoint</td></tr>
+      <tr><td>16</td><td class="wrap"><strong>The Leaky Write</strong></td><td class="wrap">A message or comment posted in your name</td><td class="wrap">Reads free, writes need a yes</td></tr>
+      <tr><td>17</td><td class="wrap"><strong>The Moving Goalpost</strong></td><td class="wrap">The kill threshold picked after the result</td><td class="wrap">Kill line first</td></tr>
+      <tr><td>18</td><td class="wrap"><strong>The Flattering Metric</strong></td><td class="wrap">95% accuracy that means nothing</td><td class="wrap">Measure what it acts on</td></tr>
+      <tr><td>19</td><td class="wrap"><strong>The Vibe Computation</strong></td><td class="wrap">The LLM doing the arithmetic</td><td class="wrap">Deterministic core</td></tr>
+      <tr><td>20</td><td class="wrap"><strong>The Backfill Spiral</strong></td><td class="wrap">Adoption stalls on documenting the past</td><td class="wrap">Fill forward</td></tr>
+    </table>
+    </div>
+  </div>
+  <p>Each failure — its mechanism and its counter, with links to the chapter that implements it — is written up in <a href="https://github.com/cdrrazan/Keel/blob/main/docs/failure-modes.md"><code>docs/failure-modes.md</code></a>. Seen one that isn't here? An experience report is how the list grows.</p>
 </section>
 
 <footer>

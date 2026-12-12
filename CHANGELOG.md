@@ -11,6 +11,10 @@ All notable changes to Keel are recorded here. The format follows
 ## [Unreleased]
 
 ### Added
+- **The agent failure field guide** (`docs/failure-modes.md`) — 20 named failure modes (The Re-run,
+  The Phantom Green, The Fix-by-Deletion, The Shadowed File, The Rubber Stamp, …), each with the
+  symptom, the mechanism, and the Keel counter, linked to the chapter that implements it. Appendix A
+  of the web guide.
 - **Guide ch. 9 — Autonomy with brakes.** The autonomy ladder (advise → hands-off edits → local
   commits → draft PR), the never-list that holds at every rung, and nine brakes distilled from daily
   agentic task-to-PR use: one plan checkpoint, hard loop caps, an unbargainable gate, isolation,
