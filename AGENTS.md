@@ -36,11 +36,14 @@ what it returned — not a summary that says "it works."
 - **How to lint/format:** no linter; match surrounding prose style and ~110-column wrapping.
 - **Domain terms:** kernel = the four starter files; ledgers = `decisions.md` + `falsified.md`;
   gates = the three rules above; roles = coder/reviewer/auditor; proposed vs. ratified = agent-drafted
-  ledger entries carry no authority until a human commit promotes them.
+  ledger entries carry no authority until a human commit promotes them; rungs = the autonomy ladder
+  levels 0–3 in guide ch. 9 (Keel's default is rung 1).
 - **Landmines:** `docs/site/index.html` mirrors `docs/guide/` **by hand** — a content change usually
   needs both. `docs/site/CNAME` must not be deleted. This file doubles as the live example of itself —
   the blank template adopters copy is `templates/AGENTS.md`, and `templates/` + `examples/` are
-  user-facing copy material. CI hard-fails if this file exceeds 200 lines.
+  user-facing copy material. CI hard-fails if this file exceeds 200 lines. `tools/keel_check.py`
+  encodes the ledger formats from guide ch. 4 — change a format, change the checker and its test.
+  The web guide's failure table is copied from `docs/failure-modes.md` — keep the 20 rows in sync.
 
 ## Working rules
 

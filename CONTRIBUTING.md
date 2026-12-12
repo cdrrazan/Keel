@@ -37,10 +37,12 @@ Keel's rules apply to Keel itself:
 ## Mechanics
 
 1. Fork, branch from `main`, make your change.
-2. Run the link check locally if you touched Markdown:
-   `python3 .github/scripts/check_links.py`
+2. Run the checks locally (CI runs the same ones):
+   `python3 .github/scripts/check_links.py` (links), `python3 tools/keel_check.py . --strict` (Keel's
+   own kernel), `bash .github/scripts/test_keel_check.sh` and `bash .github/scripts/test_hook.sh`
+   (tooling behaves). Changed a guide chapter? Mirror it in `docs/site/index.html`.
 3. Open a PR. The template asks which chapter/principle your change serves — fill it in.
-4. CI must pass (internal link integrity). A maintainer reviews with Keel's own reviewer stance:
+4. CI must pass (links, kernel lint, hook and checker tests, the `AGENTS.md` budget). A maintainer reviews with Keel's own reviewer stance:
    verdict first (`ship` / `fix-first` / `can't-verify`).
 
 ## License
