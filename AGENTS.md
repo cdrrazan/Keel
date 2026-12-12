@@ -30,8 +30,9 @@ what it returned — not a summary that says "it works."
 - **How to run it:** nothing runs — the deliverable is the files. The web guide is
   `docs/site/index.html` (open in a browser; deployed to keel.byaru.com on push to main).
 - **How to run tests:** `python3 .github/scripts/check_links.py` (link integrity),
-  `bash .github/scripts/test_hook.sh` (hook behavior), and `wc -l AGENTS.md` ≤ 200 — a claim that
-  checks pass must include the raw output.
+  `bash .github/scripts/test_hook.sh` (hook behavior), `python3 tools/keel_check.py . --strict`
+  (kernel lint) and `bash .github/scripts/test_keel_check.sh` — a claim that checks pass must
+  include the raw output.
 - **How to lint/format:** no linter; match surrounding prose style and ~110-column wrapping.
 - **Domain terms:** kernel = the four starter files; ledgers = `decisions.md` + `falsified.md`;
   gates = the three rules above; roles = coder/reviewer/auditor; proposed vs. ratified = agent-drafted

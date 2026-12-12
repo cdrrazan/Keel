@@ -81,3 +81,10 @@ Because: In agent-heavy repos a stale "why" is more dangerous than stale code, s
 Rejected letting the next agent infer staleness from the diff + review comments because: Inference about intent violates the evidence rule, and review threads live outside the committed ledger — the source of truth would leak into ephemeral PR discussion.
 Consequences: Agent-drafted entries start Status: proposed; the committing party owns the authoritative entry; partial-accept supersedes explicitly. Documented in guide ch. 4.
 Revisit if: A future workflow makes review threads first-class committed artifacts that agents can treat as authoritative.
+
+## 2026-12-12 — Ship a one-file kernel linter (tools/keel_check.py)
+Status: proposed
+Because: Every rule about the kernel (200-line budget, CLAUDE.md must import @AGENTS.md, ledger fields, numbers in falsified rows) was enforced by human review only; the CLAUDE.md-shadowing landmine in particular fails silently. A deterministic check turns those rules into evidence, the same move the hook made for the edit gate.
+Rejected a packaged CLI (pip/npm) because: Keel is "not a framework you install" — one stdlib-only Python file an adopter copies keeps zero dependencies and zero install step.
+Consequences: The checker's rules must track the guide (ledger formats, budget); CI runs it on Keel itself with --strict and proves it against planted defects (`.github/scripts/test_keel_check.sh`).
+Revisit if: Adopters need checks a single file can't hold, or the ledger formats change enough that the checker becomes the friction.

@@ -11,6 +11,11 @@ All notable changes to Keel are recorded here. The format follows
 ## [Unreleased]
 
 ### Added
+- **`tools/keel_check.py` — a one-file kernel linter** (stdlib Python, no install). Checks the
+  AGENTS.md line budget, gates and unfilled placeholders; that a `CLAUDE.md` imports `@AGENTS.md`;
+  that every `decisions.md` entry has a date, Status, Because and Revisit-if; and that every
+  `falsified.md` row has a date and *numbers* in its Why column. CI runs it on Keel itself
+  (`--strict`) and proves it against planted defects (`.github/scripts/test_keel_check.sh`).
 - **The enforcement hook is now actually shipped:** `.claude/hooks/block-agent-commits.sh` (denies
   agent `git commit`/`git push` via the `hookSpecificOutput`/`permissionDecision` interface current
   Claude Code hook docs recommend) plus `settings.example.json` to register it. Previously the hook

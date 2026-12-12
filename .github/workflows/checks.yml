@@ -22,6 +22,16 @@ jobs:
       - name: Test .claude/hooks/block-agent-commits.sh
         run: bash .github/scripts/test_hook.sh
 
+  kernel-lint:
+    name: Keel kernel lint (dogfood)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lint this repo's own kernel with tools/keel_check.py
+        run: python3 tools/keel_check.py . --strict
+      - name: Prove keel_check passes shipped kernels and catches planted defects
+        run: bash .github/scripts/test_keel_check.sh
+
   agents-md-size:
     name: AGENTS.md stays short
     runs-on: ubuntu-latest
