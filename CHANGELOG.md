@@ -62,7 +62,7 @@ All notable changes to Keel are recorded here. The format follows
   self-review trap (whole file, bottom-up, contract before body, every external call fails), deleted or
   loosened tests are `fix-first`, and a clean review names its most fragile assumption instead of
   inventing defects. Auditor: write the kill line before the test runs. Guide ch. 5 adds
-  "Separation is a mechanism, not a label" (fresh contexts, orchestrate from the top, cap the loop).
+  "Separation is a mechanism, not a label" (fresh contexts, check that delegation really happens, cap the loop).
 - **Refreshed external references** (verified 2026-11-17): Claude Code v2.1.277+ now reads `AGENTS.md`
   natively, and anthropics/claude-code#6235 is closed. The `CLAUDE.md` stub stays in the kernel (now
   optional) — with a new landmine documented: once any `CLAUDE.md` exists, Claude reads *only*

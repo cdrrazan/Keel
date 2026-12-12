@@ -66,10 +66,14 @@ Pasting three role prompts into one long conversation is **not** three roles —
 everything the "coder" thought. Separation means a **fresh context** that receives only what the role
 should see. Two practical consequences:
 
-- **Orchestrate from the top.** In Claude Code, subagents cannot spawn their own subagents, so a
-  "workflow agent" that claims to delegate to a reviewer actually does the review inline, in its own
-  context. Run the coder → reviewer loop from the main session (or a script), which *can* start each
-  role fresh.
+- **Check that delegation really happens.** A "workflow agent" whose prompt says "hand the diff to
+  the reviewer" only gets a fresh reviewer if it can actually start one. In Claude Code, a subagent can
+  spawn subagents of its own only while it holds the `Agent` tool and is above the nesting depth limit
+  (three layers below the main conversation by default, set by `CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH`;
+  [docs](https://code.claude.com/docs/en/sub-agents), checked 2026-12-12). At the limit, or without that
+  tool, it does the delegated work itself, in its own context: the review you asked for becomes a
+  self-review. The safest layout is to run the coder → reviewer loop from the main session (or a
+  script), which can always start each role fresh.
 - **Cap the loop.** Reviewer finds defects → coder fixes → reviewer again. Without a limit this can churn
   forever. Cap it (three review cycles is a good default); hitting the cap means stop and hand the open
   findings to a human, not one more lap.
