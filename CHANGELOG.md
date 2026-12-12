@@ -35,6 +35,12 @@ All notable changes to Keel are recorded here. The format follows
   entries are proposed claims ratified at commit, and that a rejected rationale is superseded explicitly.
 
 ### Changed
+- **Deeper role prompts.** Coder: never weaken a check to pass it; three failed attempts at the same
+  fix → stop and report; no side effects outside the task. Reviewer: concrete techniques to break the
+  self-review trap (whole file, bottom-up, contract before body, every external call fails), deleted or
+  loosened tests are `fix-first`, and a clean review names its most fragile assumption instead of
+  inventing defects. Auditor: write the kill line before the test runs. Guide ch. 5 adds
+  "Separation is a mechanism, not a label" (fresh contexts, orchestrate from the top, cap the loop).
 - **Refreshed external references** (verified 2026-11-17): Claude Code v2.1.277+ now reads `AGENTS.md`
   natively, and anthropics/claude-code#6235 is closed. The `CLAUDE.md` stub stays in the kernel (now
   optional) — with a new landmine documented: once any `CLAUDE.md` exists, Claude reads *only*

@@ -536,12 +536,12 @@
   <div class="flow">
     <div class="step">
       <h4>Auditor — vets the idea</h4>
-      <p>Step 0, always: the dead-list check against <code>falsified.md</code>. Then the decisions check. Then, if genuinely new: what's the cheapest test that would kill this if it's wrong? Verdict: <em>already-killed / blocked-by-decision / worth-testing</em>.</p>
+      <p>Step 0, always: the dead-list check against <code>falsified.md</code>. Then the decisions check. Then, if genuinely new: what's the cheapest test that would kill this if it's wrong — with the kill line written <em>before</em> the test runs. Verdict: <em>already-killed / blocked-by-decision / worth-testing</em>.</p>
     </div>
     <div class="joint">│ approved plan ▼</div>
     <div class="step">
       <h4>Coder — implements one scoped step</h4>
-      <p>Touches only the named files. No "while I'm here" fixes. Never commits. Stops on ambiguity. Every "it works" claim ships with the command and its raw output.</p>
+      <p>Touches only the named files. No "while I'm here" fixes. Never commits. Stops on ambiguity. Every "it works" claim ships with the command and its raw output. Never weakens a check to pass it; after three failed attempts at the same fix, stops and reports.</p>
     </div>
     <div class="joint">│ diff only — no reasoning ▼</div>
     <div class="step">
@@ -557,6 +557,9 @@
   </div>
 
   <div class="rule-quote warn"><span class="tag">The nuance to get right</span><p>A reviewer told to "find problems" will invent them and drive over-engineering — a documented failure mode. Scope the reviewer to correctness and requirements only, and tell it to say <em>ship</em> plainly when the work is sound. Adversarial, not theatrical.</p></div>
+  <div class="rule-quote warn"><span class="tag">The self-review trap</span><p>A fresh context removes the coder's <em>reasoning</em>, not the model's <em>habits</em> — code looks right because it matches what the reviewer would have written. So the reviewer also changes how it reads: the whole file, bottom-up, each function's contract stated before its body, every external call assumed to fail. When the change is clean it names the single most fragile assumption it rests on — a note, never an invented defect.</p></div>
+  <h3>Separation is a mechanism, not a label</h3>
+  <p>Three role prompts pasted into one conversation are not three roles — the "reviewer" can read everything the "coder" thought. Each role needs a fresh context holding only what it should see. In Claude Code, subagents can't spawn subagents, so run the coder → reviewer loop from the main session or a script. And <strong>cap the loop</strong>: three review cycles, then a human takes the open findings.</p>
   <p>You don't need all three for a one-line change — that's principle 15. Reach for the reviewer when a change is non-trivial; reach for the auditor once <code>falsified.md</code> has enough entries that re-runs are a real risk.</p>
 </section>
 
