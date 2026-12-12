@@ -50,6 +50,9 @@ All notable changes to Keel are recorded here. The format follows
   entries are proposed claims ratified at commit, and that a rejected rationale is superseded explicitly.
 
 ### Changed
+- **README rebuilt around adoption:** a "Sound familiar?" hook drawn from the failure field guide, an
+  *Install in 60 seconds* section (one-paste prompt, or four files plus the linter via `curl`), the
+  autonomy ladder at a glance, an FAQ, and a "Kept by Keel" badge for adopters.
 - **Guide ch. 3: "Growing past the kernel: one home per rule."** Why copied rules drift (with a real
   case of a condensed prompt that silently lost half its rules), and four rules that prevent it: one
   canonical home, tiered loading, one labelled allowed copy synced in the same commit, and linting.
