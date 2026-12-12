@@ -12,3 +12,6 @@ __pycache__/
 
 # Local agent settings that shouldn't be shared
 .claude/settings.local.json
+
+# Audit log written by .claude/hooks/audit-log.sh
+.claude/logs/

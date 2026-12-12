@@ -15,11 +15,11 @@ jobs:
         run: python3 .github/scripts/check_links.py
 
   hook-example:
-    name: Enforcement hook behaves
+    name: Hook examples behave
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Test .claude/hooks/block-agent-commits.sh
+      - name: Test .claude/hooks/ (commit block + audit log)
         run: bash .github/scripts/test_hook.sh
 
   kernel-lint:

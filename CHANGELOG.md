@@ -16,6 +16,10 @@ All notable changes to Keel are recorded here. The format follows
   that every `decisions.md` entry has a date, Status, Because and Revisit-if; and that every
   `falsified.md` row has a date and *numbers* in its Why column. CI runs it on Keel itself
   (`--strict`) and proves it against planted defects (`.github/scripts/test_keel_check.sh`).
+- **A second hook example: `.claude/hooks/audit-log.sh`** — a `PostToolUse` hook that appends every
+  shell command the agent runs to `.claude/logs/audit.log`, so a "tests pass" claim can be checked
+  against whether the tests were ever run. Registered in `settings.example.json`; never blocks; CI
+  proves its format and its no-op behaviour on an unwritable log.
 - **The enforcement hook is now actually shipped:** `.claude/hooks/block-agent-commits.sh` (denies
   agent `git commit`/`git push` via the `hookSpecificOutput`/`permissionDecision` interface current
   Claude Code hook docs recommend) plus `settings.example.json` to register it. Previously the hook
