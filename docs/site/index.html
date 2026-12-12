@@ -498,6 +498,14 @@
   <p><strong>Code-first</strong> projects add three things immediately: a lockfile-pinned environment, linting, and <strong>one passing test</strong> — so the evidence rule has something to point at from the start. <strong>Docs-first</strong> projects (research, design phases) defer all three until real code arrives.</p>
   <h3>Greenfield or brownfield — same kernel</h3>
   <p>New repo: ledgers start empty and grow naturally. Existing repo: ledgers <em>also</em> start empty — and you <strong>fill forward</strong> from your next decision. Never backfill history; that's an archaeology project that never ends. Dropping the kernel into a five-year-old repo changes <strong>no code</strong>.</p>
+  <h3>Growing past the kernel: one home per rule</h3>
+  <p>Instructions multiply — repo rules, personal global rules, role and skill prompts, templates. The easy move is to paste a rule everywhere it's needed. <strong>Copies drift.</strong> A real case: one rulebook copied, condensed, into three agent prompts; months later one copy had silently lost half its "never" rules and six platforms in active use — each copy looked complete on its own. The fix wasn't syncing the copies; it was <strong>one home</strong> and thin pointers to it.</p>
+  <ul>
+    <li><strong>One canonical home per rule</strong> — everything else points, never restates.</li>
+    <li><strong>Load what every session needs; read the rest on demand</strong> — tiers, with instructions saying <em>when</em> to read each file.</li>
+    <li><strong>One allowed copy, labelled</strong> — a template or paste-in prompt that must stand alone names its source and is updated in the same commit.</li>
+    <li><strong>Lint what you can</strong> — broken references, budgets, a <code>CLAUDE.md</code> missing its import: <a href="https://github.com/cdrrazan/Keel/blob/main/tools/keel_check.py"><code>tools/keel_check.py</code></a> catches them deterministically.</li>
+  </ul>
 </section>
 
 <section class="entry" id="ledgers">

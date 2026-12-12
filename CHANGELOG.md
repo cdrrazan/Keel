@@ -41,6 +41,10 @@ All notable changes to Keel are recorded here. The format follows
   entries are proposed claims ratified at commit, and that a rejected rationale is superseded explicitly.
 
 ### Changed
+- **Guide ch. 3: "Growing past the kernel: one home per rule."** Why copied rules drift (with a real
+  case of a condensed prompt that silently lost half its rules), and four rules that prevent it: one
+  canonical home, tiered loading, one labelled allowed copy synced in the same commit, and linting.
+  Mirrored in the web guide.
 - **Deeper role prompts.** Coder: never weaken a check to pass it; three failed attempts at the same
   fix → stop and report; no side effects outside the task. Reviewer: concrete techniques to break the
   self-review trap (whole file, bottom-up, contract before body, every external call fails), deleted or
