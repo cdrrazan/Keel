@@ -61,4 +61,4 @@ that last one.
 - **Keep it short.** Official guidance: under ~200 lines, or agents start ignoring the tail. Add a rule
   only when you'd otherwise have to re-explain it.
 
-← Back to [the guide index](../../README.md#read-the-guide)
+→ Next: [Autonomy with brakes](09-autonomy.md)

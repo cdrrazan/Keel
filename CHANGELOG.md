@@ -11,6 +11,12 @@ All notable changes to Keel are recorded here. The format follows
 ## [Unreleased]
 
 ### Added
+- **Guide ch. 9 — Autonomy with brakes.** The autonomy ladder (advise → hands-off edits → local
+  commits → draft PR), the never-list that holds at every rung, and nine brakes distilled from daily
+  agentic task-to-PR use: one plan checkpoint, hard loop caps, an unbargainable gate, isolation,
+  branch-scoped pre-approval, enforcement for the never-list, one hands-off switch, reads-free/writes-
+  need-a-yes, and lower rungs for other people's code. Also covers who ratifies ledger entries when the
+  agent commits. Mirrored in the web guide.
 - **`tools/keel_check.py` — a one-file kernel linter** (stdlib Python, no install). Checks the
   AGENTS.md line budget, gates and unfilled placeholders; that a `CLAUDE.md` imports `@AGENTS.md`;
   that every `decisions.md` entry has a date, Status, Because and Revisit-if; and that every

@@ -421,6 +421,7 @@
     <a href="#gates"><span class="n">06</span> The gates</a>
     <a href="#applied"><span class="n">07</span> Applied-AI addendum</a>
     <a href="#adoption"><span class="n">08</span> Adoption &amp; interop</a>
+    <a href="#autonomy"><span class="n">09</span> Autonomy with brakes</a>
   </nav>
 </header>
 
@@ -627,6 +628,39 @@
 
   <h3>AGENTS.md and CLAUDE.md</h3>
   <p><a href="https://agents.md/"><code>AGENTS.md</code></a> is the canonical, tool-neutral standard (adopted by Codex, Cursor, Amp, and more) — put your real instructions there. <code>CLAUDE.md</code> is a stub importing it via <code>@AGENTS.md</code> — the interop pattern <a href="https://code.claude.com/docs/en/memory">Anthropic's memory docs</a> officially recommend. Claude Code now also reads <code>AGENTS.md</code> natively (v2.1.277+), but only when <em>no</em> <code>CLAUDE.md</code> exists: once one does, it reads <code>CLAUDE.md</code> files only — so a <code>CLAUDE.md</code> you keep <strong>must</strong> import <code>@AGENTS.md</code>, or your rules silently vanish. And keep it <strong>under ~200 lines</strong> — past that, agents start ignoring the tail. Add a rule only when you'd otherwise re-explain it.</p>
+</section>
+
+<section class="entry" id="autonomy">
+  <span class="folio">09</span>
+  <div class="eyebrow">Letting agents commit</div>
+  <h2>Autonomy with brakes</h2>
+  <p class="lede">Agents can now take a ticket all the way to a pull request. "Never let them" is not a strategy — autonomy is fine; autonomy without brakes is not.</p>
+  <div class="ledger-card">
+    <div class="scroll-x">
+    <table>
+      <tr><th>Rung</th><th class="wrap">The agent may</th><th class="wrap">The human</th></tr>
+      <tr><td>0 · Advise</td><td class="wrap">read, diagnose, propose</td><td class="wrap">makes every edit and commit</td></tr>
+      <tr><td>1 · Hands-off edits</td><td class="wrap">edit and run checks; leaves changes unstaged with suggested commits</td><td class="wrap">authors every commit — <strong>Keel's default</strong></td></tr>
+      <tr><td>2 · Local commits</td><td class="wrap">commit on its own branch or worktree</td><td class="wrap">reviews the branch, pushes</td></tr>
+      <tr><td>3 · Draft PR</td><td class="wrap">push its branch, open a draft PR, fix its CI</td><td class="wrap">marks ready, merges</td></tr>
+    </table>
+    </div>
+  </div>
+  <p>At <strong>every</strong> rung the agent never merges, force-pushes, pushes to a shared branch, deletes branches, or weakens a check to get green. Climbing a rung is a <em>decision</em> — a <code>decisions.md</code> entry with a "revisit if" — and the edit gate in <code>AGENTS.md</code> names the rung, so the rule keeps one home.</p>
+  <h3>The brakes</h3>
+  <ol>
+    <li><strong>One checkpoint: the plan.</strong> Approve scope, files, approach, tests, branch and rung once; scope change mid-run → stop and re-plan. Zero checkpoints drift; many get rubber-stamped.</li>
+    <li><strong>Hard caps on every loop.</strong> Three review cycles, three CI fix attempts. Hitting a cap means stop and report — an uncapped loop converges on <em>passing</em>, not correct.</li>
+    <li><strong>The gate can't be bargained with.</strong> Tests, lint and security checks green; never skipped, deleted, or loosened.</li>
+    <li><strong>Isolation.</strong> Rungs 2–3 work on their own branch in their own worktree, never the human's checkout.</li>
+    <li><strong>Pre-approval is scoped.</strong> Approving the plan covers the push for <em>that branch only</em> — never loosen the permission layer to make runs smoother.</li>
+    <li><strong>The never-list lives in enforcement.</strong> Irreversible actions belong in a hook or permission rule, not only prose.</li>
+    <li><strong>One off-switch, defined once.</strong> A single <em>hands-off</em> rule every workflow reads ("don't commit", "I'll commit", "review only" → rung 1) instead of a flag per tool.</li>
+    <li><strong>Reads are free; writes need a yes.</strong> Tickets, chat, email, reviews: an explicit yes per item, drafts first.</li>
+    <li><strong>Lower rungs for other people's code.</strong> Employer and client repos default to rung 1.</li>
+  </ol>
+  <h3>Who ratifies when the agent commits?</h3>
+  <p>Ratification moves to the next human act: the <strong>push</strong> at rung 2, the <strong>merge</strong> at rung 3 — one more reason the agent never merges. Until then, agent-drafted ledger entries stay <code>proposed</code>. <strong>Climb on evidence, one rung at a time; step down on the first surprise.</strong> Stepping down isn't a failure — it's the system working.</p>
 </section>
 
 <footer>

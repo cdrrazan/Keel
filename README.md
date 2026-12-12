@@ -192,6 +192,7 @@ or read it chapter by chapter here:
 | [6. The gates](docs/guide/06-gates.md) | Ambiguity + edit gates, as advice **and** as hooks |
 | [7. Applied-AI addendum](docs/guide/07-applied-ai.md) | Deterministic core, evals, experiment tracking |
 | [8. Adoption & interop](docs/guide/08-adoption.md) | Walkthroughs + running alongside spec-kit/Kiro |
+| [9. Autonomy with brakes](docs/guide/09-autonomy.md) | The autonomy ladder: letting agents commit and open PRs — safely |
 
 ## Contributing
 

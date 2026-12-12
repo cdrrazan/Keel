@@ -76,8 +76,9 @@ A rejected rationale has two possible destinations, one per ledger:
 - an **idea was disproven** ("approach Y does not work, because *mechanism + numbers*") → a new row in
   `falsified.md`, so no agent retries it.
 
-If you relax the human-in-the-loop assumption and let agents commit, the ratifier shifts from the human
-to the **reviewer role**: a `fix-first` verdict produces the superseding entry as its output, and the
+If you relax the human-in-the-loop assumption and let agents commit (see
+[ch. 9, the autonomy ladder](09-autonomy.md#who-ratifies-when-the-agent-commits)), ratification moves to
+the next human act — the push or the merge — and the **reviewer role** carries the supersede work: a `fix-first` verdict produces the superseding entry as its output, and the
 auditor's step-0 dead-list check then reads the current authoritative entry, never a superseded draft.
 
 > **Why this is the hard part.** In a long-lived, agent-heavy repo a stale *why* is more dangerous than

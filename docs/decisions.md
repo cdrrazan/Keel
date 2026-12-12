@@ -88,3 +88,10 @@ Because: Every rule about the kernel (200-line budget, CLAUDE.md must import @AG
 Rejected a packaged CLI (pip/npm) because: Keel is "not a framework you install" — one stdlib-only Python file an adopter copies keeps zero dependencies and zero install step.
 Consequences: The checker's rules must track the guide (ledger formats, budget); CI runs it on Keel itself with --strict and proves it against planted defects (`.github/scripts/test_keel_check.sh`).
 Revisit if: Adopters need checks a single file can't hold, or the ledger formats change enough that the checker becomes the friction.
+
+## 2026-12-12 — Document an autonomy ladder; the default stays at rung 1
+Status: proposed
+Because: Agentic task-to-PR workflows are now routine, and Keel only said "if you relax the human-in-the-loop assumption…" without saying how. Adopters were left to invent their own brakes; the ones that work (one plan checkpoint, hard loop caps, worktree isolation, branch-scoped pre-approval, one hands-off switch) are known from daily use.
+Rejected keeping "the human authors every commit" as the only supported mode because: Teams climb anyway; a documented ladder with brakes is safer than an undocumented jump. Rejected making a higher rung the default because: Keel's guarantees (edit gate, ratification by commit) are built on rung 1.
+Consequences: Guide ch. 9 + web guide section; ratification moves to the push (rung 2) or merge (rung 3); climbing is itself a decisions.md entry. The root and template AGENTS.md stay at rung 1.
+Revisit if: Adopters report the ladder's brakes as insufficient in practice, or tool permission layers gain per-run scoping that changes brake 5.
