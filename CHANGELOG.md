@@ -11,6 +11,11 @@ All notable changes to Keel are recorded here. The format follows
 ## [Unreleased]
 
 ### Added
+- **`templates/adopt-keel-prompt.md` — a one-paste install.** A prompt for any coding agent that
+  drafts the kernel from what it can prove about the repo (each project-map fact cited to a file it
+  read, the rest `unverified`), handles existing `AGENTS.md`/`CLAUDE.md`/other tools' rule files
+  without deleting anything, starts both ledgers empty, records a test baseline, changes no code, and
+  commits nothing. Linked from guide ch. 8 and the web guide.
 - **The agent failure field guide** (`docs/failure-modes.md`) — 20 named failure modes (The Re-run,
   The Phantom Green, The Fix-by-Deletion, The Shadowed File, The Rubber Stamp, …), each with the
   symptom, the mechanism, and the Keel counter, linked to the chapter that implements it. Appendix A

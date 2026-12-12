@@ -2,6 +2,12 @@
 
 Two walkthroughs, then how to run this alongside spec-kit or Kiro.
 
+> **Fastest path:** paste [`templates/adopt-keel-prompt.md`](../../templates/adopt-keel-prompt.md) into
+> your coding agent from the repo root. It drafts the four kernel files from what it can *prove* about
+> your repo (every project-map fact cited to a file it read, everything else marked `unverified`),
+> changes no code, commits nothing, and hands back a report. You review and author the commit. The
+> walkthroughs below are the same steps done by hand.
+
 ## Greenfield walkthrough
 
 1. **Clone Keel** (or copy the four kernel files into your new repo — the blank `AGENTS.md` starter is
