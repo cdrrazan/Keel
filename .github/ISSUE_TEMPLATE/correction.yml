@@ -1,0 +1,29 @@
+name: Correction
+description: A broken link, factual drift, typo, or contradiction between chapters
+title: "fix: "
+labels: [correction]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        References to spec-kit, Kiro, Claude Code, and AGENTS.md go stale as those tools evolve.
+        If this is factual drift, link the current primary source that contradicts our text.
+  - type: input
+    id: where
+    attributes:
+      label: Where
+      description: File + section.
+      placeholder: docs/guide/04-ledgers.md, "Who owns an entry"
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What's wrong
+    validations:
+      required: true
+  - type: textarea
+    id: should-say
+    attributes:
+      label: What it should say
+      description: If you know. Link the primary source for factual drift.

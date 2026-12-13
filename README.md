@@ -316,7 +316,7 @@ ledgers, roles, and gates:
 ```
 
 If Keel saved you a re-run, a phantom green, or a bad push, an
-[experience report](.github/ISSUE_TEMPLATE/experience-report.md) helps the next team more than a star.
+[experience report](.github/ISSUE_TEMPLATE/experience-report.yml) helps the next team more than a star.
 Stars are welcome too.
 
 ## Contributing
@@ -325,7 +325,7 @@ Keel eats its own dog food: its root [`AGENTS.md`](AGENTS.md) is filled in for t
 starter lives in [`templates/`](templates/)), decisions about it live in [`docs/decisions.md`](docs/decisions.md),
 proposals carry the burden of proof, and additions need a demonstrated friction they resolve — Keel's
 value is its smallness. Start with [CONTRIBUTING.md](CONTRIBUTING.md); the most valuable thing you can
-send is an [experience report](.github/ISSUE_TEMPLATE/experience-report.md) from actually adopting it.
+send is an [experience report](.github/ISSUE_TEMPLATE/experience-report.yml) from actually adopting it.
 CI keeps internal links honest, enforces the ~200-line budget on `AGENTS.md`, proves both hook examples
 behave, and runs `tools/keel_check.py --strict` on Keel's own kernel.
 

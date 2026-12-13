@@ -13,7 +13,7 @@ The parts worth reporting:
 - **Supply-chain** concerns in the GitHub Actions this repo pins.
 
 "The guide says something wrong" is **not** a security issue — open a
-[correction](.github/ISSUE_TEMPLATE/correction.md) instead.
+[correction](.github/ISSUE_TEMPLATE/correction.yml) instead.
 
 ## Reporting a vulnerability
 

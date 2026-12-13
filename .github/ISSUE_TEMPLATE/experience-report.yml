@@ -1,0 +1,42 @@
+name: Experience report
+description: You adopted Keel — tell us what worked and what failed
+title: "report: "
+labels: [experience-report]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        These are the most valuable issues we get: they're the evidence future decisions cite.
+        Numbers beat adjectives; "the reviewer caught 3 real bugs in 20 PRs" beats "it helped".
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: Project type, greenfield/brownfield, which agent tools.
+    validations:
+      required: true
+  - type: textarea
+    id: adopted
+    attributes:
+      label: What you adopted
+      description: Kernel only? Roles? Gates? Hooks?
+    validations:
+      required: true
+  - type: textarea
+    id: worked
+    attributes:
+      label: What worked
+  - type: textarea
+    id: failed
+    attributes:
+      label: What failed or fought you
+  - type: dropdown
+    id: verdict
+    attributes:
+      label: Verdict — would you keep it?
+      options:
+        - ship
+        - fix-first
+        - wouldn't adopt
+    validations:
+      required: true
