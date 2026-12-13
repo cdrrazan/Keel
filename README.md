@@ -335,3 +335,8 @@ Also: [Code of Conduct](CODE_OF_CONDUCT.md) · [Security policy](SECURITY.md) ·
 
 MIT — see [LICENSE](LICENSE). Original playbook ideas © their author; Keel is offered freely for anyone
 to adapt.
+
+## Author
+
+Built and maintained by **Rajan Bhattarai** ([@cdrrazan](https://github.com/cdrrazan)) as part of the
+[RSYNK](https://rsynk.com) open-source umbrella. Questions about the project: github@rajan.dev.
