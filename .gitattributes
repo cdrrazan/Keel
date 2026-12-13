@@ -1,0 +1,6 @@
+# Normalize line endings: the hook scripts must stay LF to run on macOS/Linux.
+* text=auto eol=lf
+
+*.sh   text eol=lf
+*.py   text eol=lf
+*.svg  text eol=lf

@@ -11,6 +11,9 @@ All notable changes to Keel are recorded here. The format follows
 ## [Unreleased]
 
 ### Added
+- **Repo housekeeping:** `.editorconfig` (spaces, LF, UTF-8) and `.gitattributes` (LF for the shell
+  hooks); a Claude Code maintainer section below the `@AGENTS.md` import in `CLAUDE.md`; an Author
+  section in the README.
 - **`templates/adopt-keel-prompt.md` — a one-paste install.** A prompt for any coding agent that
   drafts the kernel from what it can prove about the repo (each project-map fact cited to a file it
   read, the rest `unverified`), handles existing `AGENTS.md`/`CLAUDE.md`/other tools' rule files
@@ -50,6 +53,12 @@ All notable changes to Keel are recorded here. The format follows
   entries are proposed claims ratified at commit, and that a rejected rationale is superseded explicitly.
 
 ### Changed
+- **Issue templates are now GitHub issue forms** (`correction.yml`, `proposal.yml`,
+  `experience-report.yml`) with the same fields, required inputs, and a verdict dropdown.
+- PR template lists every CI check, the web-guide mirror, and the CHANGELOG entry; CONTRIBUTING
+  documents branch naming and Conventional Commits; Dependabot groups minor/patch Action bumps (max 5
+  open PRs); `checks` also runs on pushes to `develop`.
+- Security and conduct reports now go to github@rajan.dev.
 - **README rebuilt around adoption:** a "Sound familiar?" hook drawn from the failure field guide, an
   *Install in 60 seconds* section (one-paste prompt, or four files plus the linter via `curl`), the
   autonomy ladder at a glance, an FAQ, and a "Kept by Keel" badge for adopters.

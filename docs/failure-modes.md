@@ -179,7 +179,7 @@ properly once, then let the brakes do the rest. → [ch. 9](guide/09-autonomy.md
 ---
 
 Seen a failure mode that isn't here? Open an
-[experience report](../.github/ISSUE_TEMPLATE/experience-report.md) with the symptom and what it cost.
+[experience report](../.github/ISSUE_TEMPLATE/experience-report.yml) with the symptom and what it cost.
 Real reports are how this list grows.
 
 ← Back to [the README](../README.md)

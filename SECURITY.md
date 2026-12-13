@@ -13,7 +13,7 @@ The parts worth reporting:
 - **Supply-chain** concerns in the GitHub Actions this repo pins.
 
 "The guide says something wrong" is **not** a security issue — open a
-[correction](.github/ISSUE_TEMPLATE/correction.md) instead.
+[correction](.github/ISSUE_TEMPLATE/correction.yml) instead.
 
 ## Reporting a vulnerability
 
@@ -22,7 +22,7 @@ The parts worth reporting:
 - **Preferred:** GitHub's private vulnerability reporting — the **Security → Report a vulnerability**
   button on this repository. (Maintainers: enable it under *Settings → Security → Private vulnerability
   reporting* if it isn't already on.)
-- **Or email the maintainer:** cdrrazan@gmail.com
+- **Or email the maintainer:** github@rajan.dev
 
 Please include what you found, where (file + line), and how to reproduce it. You can expect an
 acknowledgement within a few days. Once a fix ships, we'll credit you in the release notes unless you'd

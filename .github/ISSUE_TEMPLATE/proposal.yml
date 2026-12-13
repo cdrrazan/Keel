@@ -1,0 +1,43 @@
+name: Proposal
+description: A new rule, template, chapter, or change to Keel's structure
+title: "proposal: "
+labels: [proposal]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Keel's value is its smallness. Every addition fights for space in a file agents
+        actually read — so proposals carry the burden of proof.
+  - type: textarea
+    id: friction
+    attributes:
+      label: The friction this resolves
+      description: What goes wrong today without it — be concrete.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: The proposal
+    validations:
+      required: true
+  - type: checkboxes
+    id: dead-list
+    attributes:
+      label: Dead-list check
+      description: >-
+        Has this (or a tweak of it) been tried and rejected before?
+        See docs/decisions.md and docs/falsified.md.
+      options:
+        - label: I checked; it's not there, or I give the new evidence that reopens it below.
+          required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: Transcript, before/after, citation to primary docs.
+  - type: textarea
+    id: cost
+    attributes:
+      label: What it costs
+      description: Lines added to AGENTS.md? A new file? A new concept to learn?
